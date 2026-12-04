@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /workspace
+Disallow: /__/
+Sitemap: https://tensi9ya.site/sitemap.xml
