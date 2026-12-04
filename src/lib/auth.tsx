@@ -150,6 +150,9 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     async google() {
       const provider = new GoogleAuthProvider();
       provider.setCustomParameters({ prompt: 'select_account' });
+      // Installed on the iPhone home screen a popup opens a separate Safari window: use a full-page redirect there.
+      const standalone = matchMedia('(display-mode: standalone)').matches || (navigator as { standalone?: boolean }).standalone === true;
+      if (standalone) { await signInWithRedirect(auth, provider); return; }
       try { await signInWithPopup(auth, provider); }
       catch (e) {
         const code = (e as { code?: string }).code ?? '';

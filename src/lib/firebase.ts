@@ -9,9 +9,13 @@ import { initializeFirestore } from 'firebase/firestore';
  * can be supplied at build time with VITE_FIREBASE_API_KEY (Cloudflare build variable).
  */
 const env = import.meta.env;
+/** Domains whose worker proxies /__/auth/* (worker/index.js) and that are registered in the Google OAuth client:
+ *  Google sign-in then stays on the site's own domain. Anywhere else (previews, localhost) uses firebaseapp.com. */
+const OWN_AUTH_HOSTS = ['tensi9ya.site', 'www.tensi9ya.site', 'tensi.yacincianai.workers.dev'];
+const host = typeof location !== 'undefined' ? location.hostname : '';
 export const firebaseConfig = {
   apiKey: (env.VITE_FIREBASE_API_KEY as string | undefined) || 'AIzaSyC-fOqkcM83mFHHllnZvHEgq9tYFqUf8Hc',
-  authDomain: 'medk-app-261126-7730.firebaseapp.com',
+  authDomain: OWN_AUTH_HOSTS.includes(host) ? host : 'medk-app-261126-7730.firebaseapp.com',
   projectId: 'medk-app-261126-7730',
   storageBucket: 'medk-app-261126-7730.firebasestorage.app',
   messagingSenderId: '141304364420',
