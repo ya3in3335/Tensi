@@ -8,5 +8,7 @@
     // Client-side routes (/product/123, /order/…) are served by index.html.
     "not_found_handling": "single-page-application"
   },
-  "observability": { "enabled": true }
+  "observability": { "enabled": true },
+  // Non-production branches are deployed by Workers Builds with "npx wrangler preview" (needs this block).
+  "previews": {}
 }
