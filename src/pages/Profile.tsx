@@ -75,12 +75,12 @@ export function ProfilePage() {
       )}
 
       {p && p.role !== 'customer' && (
-        <div className="card note">
-          <Icon name="info" size={20} />
-          <span className="small">{p.role === 'owner'
-            ? 'من الموقع يمكنك متابعة كل الطلبات وتغيير حالتها والرد على المحادثات. إدارة المنتجات والبائعين والأقسام تتم من تطبيق MED-K Admin.'
-            : 'من الموقع يمكنك متابعة طلباتك المسندة إليك وتغيير حالتها والرد على العملاء. إدارة منتجاتك وطرق الدفع تتم من تطبيق MED-K على أندرويد (مساحة البائع).'}</span>
-        </div>
+        <Link to="/workspace" className="card workspace-cta">
+          <span className="tile-ic"><Icon name="grid" /></span>
+          <span className="grow"><strong>{p.role === 'owner' ? 'لوحة التحكم' : 'مساحة البائع'}</strong>
+            <span className="muted small block-txt">{p.role === 'owner' ? 'الطلبات، المنتجات، البائعون، الأقسام، البانرات، الدفع والعمولات' : 'طلباتك، منتجاتك، طرق الدفع والعمولة'}</span></span>
+          <Icon name="chevron" />
+        </Link>
       )}
 
       <div className="menu">

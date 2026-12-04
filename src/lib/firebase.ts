@@ -4,10 +4,13 @@ import { initializeFirestore } from 'firebase/firestore';
 
 /**
  * Same Firebase project as the MED-K Android apps (medk-app-261126-7730).
- * These values are public identifiers, not secrets: access is enforced by the Firestore security rules.
+ * These are public identifiers (they also ship inside the APK), not secrets: every read and write is
+ * enforced by the Firestore security rules. A separate browser key restricted to the site's domains
+ * can be supplied at build time with VITE_FIREBASE_API_KEY (Cloudflare build variable).
  */
+const env = import.meta.env;
 export const firebaseConfig = {
-  apiKey: 'AIzaSyC-fOqkcM83mFHHllnZvHEgq9tYFqUf8Hc',
+  apiKey: (env.VITE_FIREBASE_API_KEY as string | undefined) || 'AIzaSyC-fOqkcM83mFHHllnZvHEgq9tYFqUf8Hc',
   authDomain: 'medk-app-261126-7730.firebaseapp.com',
   projectId: 'medk-app-261126-7730',
   storageBucket: 'medk-app-261126-7730.firebasestorage.app',

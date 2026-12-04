@@ -12,6 +12,9 @@ import { OrderPage, OrdersPage } from './pages/Orders';
 import { ChatPage, ChatsPage } from './pages/Chat';
 import { AboutPage, FavoritesPage, NotificationsPage, PrivacyPage, ProfilePage } from './pages/Profile';
 import { AuthPage, VerifyPage } from './pages/Auth';
+import {
+  AdminBanners, AdminCategories, AdminCustomers, AdminP2p, AdminProducts, AdminSections, AdminStaff, ProductEditor, StaffDetail, Wallet, WorkspaceHome,
+} from './pages/Workspace';
 
 function ScrollTop() {
   const { pathname } = useLocation();
@@ -27,6 +30,17 @@ function Private({ children }: { children: ReactNode }) {
   if (state.kind === 'verify') return <VerifyPage />;
   if (state.kind !== 'signedIn') return <Navigate to={`/login?next=${encodeURIComponent(loc.pathname + loc.search)}`} replace />;
   return <>{children}</>;
+}
+
+/** Seller / owner pages: other accounts are sent home. */
+function Team({ children, owner, perm }: { children: ReactNode; owner?: boolean; perm?: 'manageProducts' | 'manageP2p' }) {
+  const { profile } = useAuth();
+  return (
+    <Private>
+      {profile && profile.role !== 'customer' && (!owner || profile.role === 'owner') && (!perm || profile.role === 'owner' || profile.perms[perm])
+        ? <>{children}</> : <Navigate to="/" replace />}
+    </Private>
+  );
 }
 
 function NotificationsBridge() {
@@ -115,6 +129,17 @@ export default function App() {
               <Route path="/favorites" element={<Private><FavoritesPage /></Private>} />
               <Route path="/notifications" element={<Private><NotificationsPage /></Private>} />
               <Route path="/profile" element={<ProfilePage />} />
+              <Route path="/workspace" element={<Team><WorkspaceHome /></Team>} />
+              <Route path="/workspace/products" element={<Team perm="manageProducts"><AdminProducts /></Team>} />
+              <Route path="/workspace/product/:id" element={<Team perm="manageProducts"><ProductEditor /></Team>} />
+              <Route path="/workspace/wallet" element={<Team><Wallet /></Team>} />
+              <Route path="/workspace/p2p" element={<Team perm="manageP2p"><AdminP2p /></Team>} />
+              <Route path="/workspace/staff" element={<Team owner><AdminStaff /></Team>} />
+              <Route path="/workspace/staff/:id" element={<Team owner><StaffDetail /></Team>} />
+              <Route path="/workspace/customers" element={<Team owner><AdminCustomers /></Team>} />
+              <Route path="/workspace/categories" element={<Team owner><AdminCategories /></Team>} />
+              <Route path="/workspace/sections" element={<Team owner><AdminSections /></Team>} />
+              <Route path="/workspace/banners" element={<Team owner><AdminBanners /></Team>} />
               <Route path="*" element={<Navigate to="/" replace />} />
             </Routes>
           </Shell>

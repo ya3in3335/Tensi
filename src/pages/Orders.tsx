@@ -7,6 +7,7 @@ import {
 import { useAuth } from '../lib/auth';
 import { dzd, formatDateTime, friendly, usd } from '../lib/format';
 import { PAYMENT_TYPES, STATUS_LABEL, type Order, type OrderStatus, type PaymentMethod } from '../lib/models';
+import { AssignSeller } from './Workspace';
 import { Empty, ErrorBox, Icon, Img, Row, Spinner, TopBar, useAsync, useToast } from '../components/ui';
 
 const STATUS_COLOR: Record<OrderStatus, string> = { open: 'var(--warning)', paid: 'var(--info)', delivered: 'var(--success)', closed: 'var(--muted)' };
@@ -103,6 +104,8 @@ export function OrderPage() {
       <PaymentCard o={o} team={team} conv={conv} methods={methods} onChanged={() => s.reload(true)} />
 
       {conv && <button className="btn btn-primary block" onClick={() => nav(`/chat/${conv}`)}><Icon name="chat" size={19} />فتح المحادثة</button>}
+
+      {me.role === 'owner' && <AssignSeller orderId={o.id} current={o.staffId} onDone={() => s.reload(true)} />}
 
       {canUpdate && (
         <>

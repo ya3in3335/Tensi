@@ -290,3 +290,40 @@ p { margin: .4rem 0; }
 .notif.unread { border-color: var(--violet); }
 .prose h3 { margin-top: 8px; }
 .pw .input { padding-left: 72px; }
+
+/* ---------------------------------------------------------------- workspace */
+.form { gap: 12px; }
+.field { display: flex; flex-direction: column; gap: 4px; }
+.field-label { font-size: .85rem; font-weight: 700; color: var(--muted); }
+select.input { appearance: none; background-image: linear-gradient(45deg, transparent 50%, var(--muted) 50%), linear-gradient(135deg, var(--muted) 50%, transparent 50%);
+  background-position: 18px 50%, 13px 50%; background-size: 5px 5px; background-repeat: no-repeat; padding-left: 34px; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.toggle-row { display: flex; align-items: center; gap: 12px; text-align: start; padding: 6px 0; width: 100%; }
+.block-txt { display: block; }
+.switch { flex: none; width: 46px; height: 26px; border-radius: 13px; background: var(--surface3); position: relative; transition: background .2s; }
+.switch i { position: absolute; top: 3px; right: 3px; width: 20px; height: 20px; border-radius: 50%; background: #fff; transition: transform .2s; }
+.switch.on { background: var(--violet); } .switch.on i { transform: translateX(-20px); }
+.img-picker { display: flex; flex-wrap: wrap; gap: 8px; }
+.img-slot { position: relative; width: 84px; height: 84px; border-radius: 14px; overflow: hidden; background: var(--surface2); }
+.img-slot img, .img-slot .img-fallback { width: 100%; height: 100%; object-fit: cover; }
+.img-slot.add { border: 2px dashed var(--stroke); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; color: var(--muted); }
+.img-del { position: absolute; top: 4px; left: 4px; width: 22px; height: 22px; border-radius: 50%; background: rgba(0, 0, 0, .65); color: #fff; display: grid; place-items: center; }
+.spinner.sm { width: 22px; height: 22px; border-width: 2px; }
+.seg.three { grid-template-columns: repeat(3, 1fr); } .seg .on { background: var(--violet); color: #fff; }
+.pkg-edit { display: grid; grid-template-columns: 1fr 1fr 1fr 40px; gap: 6px; align-items: center; }
+.pkg-edit .input { padding: 10px; }
+.stats { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 10px; }
+.stat { background: var(--surface); border: 1px solid var(--stroke); border-radius: 16px; padding: 12px 14px; display: flex; flex-direction: column; }
+.stat span { color: var(--muted); font-size: .8rem; font-weight: 600; } .stat b { font-size: 1.45rem; font-weight: 800; }
+.stat.wide { grid-column: span 2; } .stat.warn-c b { color: var(--warning); } .stat.info-c b { color: var(--info); } .stat.ok-c b { color: var(--success); }
+.tiles { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+.tile { background: var(--surface); border: 1px solid var(--stroke); border-radius: 18px; padding: 16px 12px; display: flex; flex-direction: column; align-items: center; gap: 8px; font-weight: 700; text-align: center; transition: border-color .2s; }
+.tile:hover { border-color: var(--violet); }
+.tile-ic { flex: none; width: 46px; height: 46px; border-radius: 14px; display: grid; place-items: center; background: color-mix(in srgb, var(--purple) 22%, transparent); color: var(--accent); }
+.workspace-cta { flex-direction: row; align-items: center; gap: 12px; border-color: var(--violet); background: color-mix(in srgb, var(--purple) 12%, var(--surface)); }
+.admin-row { flex-direction: row; align-items: center; gap: 12px; text-align: start; }
+.btn-danger { background: color-mix(in srgb, var(--danger) 16%, transparent); color: var(--danger); }
+.row-btns.wrap, .chips.wrap { flex-wrap: wrap; }
+.sections-pick { display: flex; flex-direction: column; gap: 10px; }
+.sections-pick .chips { margin-top: 6px; }
+.ok { color: var(--success); }
